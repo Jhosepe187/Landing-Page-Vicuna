@@ -17,7 +17,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 /* Tamaño de la pieza en el hero según su forma */
 const HERO_FIT: Record<Rubro, string> = {
-  arquitectura: "h-[340px] sm:h-[440px] lg:h-[min(78svh,680px)] w-auto",
+  arquitectura: "w-[94vw] lg:w-[min(52vw,780px)] h-auto",
   ingenieria: "w-[84vw] lg:w-[min(46vw,620px)] h-auto",
   mineria: "w-[90vw] lg:w-[min(50vw,700px)] h-auto",
 };
@@ -328,7 +328,7 @@ export function SpecialtyDetailView({ id }: { id: Rubro }) {
                   sizes="320px"
                   className={cn(
                     "absolute object-contain drop-shadow-[0_24px_30px_rgb(0_14_20/0.6)] transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-translate-y-2",
-                    o.id === "arquitectura" && "right-8 bottom-0 h-[92%] w-auto",
+                    o.id === "arquitectura" && "right-2 bottom-6 w-[58%]",
                     o.id === "ingenieria" && "top-8 right-6 w-[44%]",
                     o.id === "mineria" && "-right-6 bottom-4 w-[52%]",
                   )}

@@ -190,7 +190,7 @@ function Andes() {
 /* La pieza se superpone a la segunda línea del titular: el texto queda detrás, como en una portada */
 const PIECE_FIT: Record<Rubro, { wrap: string; img: string }> = {
   // Móvil: la pieza ocupa el hueco entre titular y botones, rozando la última línea
-  arquitectura: { wrap: "lg:items-end", img: "h-full w-auto lg:h-[min(70svh,720px)] lg:translate-y-[9%]" },
+  arquitectura: { wrap: "lg:items-end lg:pb-[13svh]", img: "w-[100vw] max-w-none h-auto lg:w-[min(58vw,92svh,1000px)]" },
   ingenieria: { wrap: "lg:items-start lg:pt-[7svh]", img: "w-[84vw] h-auto lg:w-[min(88vw,640px)]" },
   mineria: { wrap: "lg:items-end", img: "w-[94vw] h-auto lg:w-[min(64vw,940px)] lg:translate-y-[11%]" },
 };
@@ -216,7 +216,7 @@ function HeroPiece({ ready }: { ready: boolean }) {
             onPointerEnter={() => setHover3D(true)}
             onPointerLeave={() => setHover3D(false)}
             aria-label={`Ver ${s.title}`}
-            className={cn("group pointer-events-auto relative block outline-none", rubro === "arquitectura" && "h-full lg:h-auto")}
+            className="group pointer-events-auto relative block outline-none"
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: 120, scale: 0.96, filter: "blur(8px)" }}
             animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
             exit={
@@ -227,7 +227,6 @@ function HeroPiece({ ready }: { ready: boolean }) {
             transition={{ duration: 1.2, ease: EASE }}
           >
             <motion.div
-              className={rubro === "arquitectura" ? "h-full lg:h-auto" : undefined}
               animate={float ? { y: [0, -14, 0], rotate: [0, -1.2, 0] } : undefined}
               transition={float ? { duration: 5, ease: "easeInOut", repeat: Infinity, delay: 1.2 } : undefined}
             >

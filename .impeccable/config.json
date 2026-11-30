@@ -26,6 +26,60 @@
         ],
         "createdAt": "2026-11-18T22:58:21.577Z",
         "reason": "Wireframe screen frames and diagram SVGs bleed to their edges by design in a planning doc"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "docs/propuesta/**"
+        ],
+        "createdAt": "2026-11-20T22:55:03.765Z",
+        "reason": "La propuesta replica el estilo del PDF de referencia que el cliente pidió copiar (rótulos, serif cursiva, Inter/Instrument Serif, ventanas de navegador simuladas)"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "docs/propuesta/**"
+        ],
+        "createdAt": "2026-11-20T22:55:04.602Z",
+        "reason": "La propuesta replica el estilo del PDF de referencia que el cliente pidió copiar (rótulos, serif cursiva, Inter/Instrument Serif, ventanas de navegador simuladas)"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "docs/propuesta/**"
+        ],
+        "createdAt": "2026-11-20T22:55:05.447Z",
+        "reason": "La propuesta replica el estilo del PDF de referencia que el cliente pidió copiar (rótulos, serif cursiva, Inter/Instrument Serif, ventanas de navegador simuladas)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "docs/propuesta/**"
+        ],
+        "createdAt": "2026-11-20T22:55:06.292Z",
+        "reason": "La propuesta replica el estilo del PDF de referencia que el cliente pidió copiar (rótulos, serif cursiva, Inter/Instrument Serif, ventanas de navegador simuladas)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/propuesta/**"
+        ],
+        "createdAt": "2026-11-20T22:55:07.114Z",
+        "reason": "La propuesta replica el estilo del PDF de referencia que el cliente pidió copiar (rótulos, serif cursiva, Inter/Instrument Serif, ventanas de navegador simuladas)"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "docs/propuesta/**"
+        ],
+        "createdAt": "2026-11-20T22:55:07.930Z",
+        "reason": "La propuesta replica el estilo del PDF de referencia que el cliente pidió copiar (rótulos, serif cursiva, Inter/Instrument Serif, ventanas de navegador simuladas)"
       }
     ]
   }

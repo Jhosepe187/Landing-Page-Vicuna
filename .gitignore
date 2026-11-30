@@ -10,3 +10,6 @@ next-env.d.ts
 # Imágenes crudas extraídas del brochure (las usadas están en public/media)
 assets-source/
 .impeccable/hook.cache.json
+
+# Contrato con datos de las partes: no se publica en el repositorio
+docs/contrato/

@@ -84,7 +84,7 @@ export const specialties: {
     image: "/media/field/arquitectura-casa-piscina.jpg",
     alt: "Render de casa de campo con piscina diseñada por Vicuna Ingenieros",
     projectType: "vivienda",
-    model: { src: "/media/3d/edificio.webp", width: 653, height: 1041, alt: "Edificio residencial en 3D", stance: "ground" },
+    model: { src: "/media/3d/casa.webp", width: 1800, height: 947, alt: "Casa residencial de dos pisos con iluminación cálida al atardecer", stance: "ground" },
     detail: {
       intro: [
         "Desarrollo integral de proyectos arquitectónicos para edificios, hoteles y locales comerciales, complementado con diseño especializado de interiores y exteriores.",
