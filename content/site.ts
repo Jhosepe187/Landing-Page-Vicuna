@@ -177,19 +177,19 @@ export const specialties: {
 ];
 
 export const clients: { name: string; logo: string; width: number; height: number }[] = [
-  { name: "Fondo Social Michiquillay", logo: "/media/clients/fondo-social-michiquillay.png", width: 269, height: 269 },
-  { name: "Volcan", logo: "/media/clients/volcan.png", width: 400, height: 200 },
-  { name: "Gobierno Regional Cajamarca", logo: "/media/clients/gobierno-regional-cajamarca.png", width: 667, height: 667 },
-  { name: "Cúspide Copper", logo: "/media/clients/cuspide-copper.png", width: 248, height: 181 },
-  { name: "EACE · EA Consulting Engineers", logo: "/media/clients/eace.png", width: 269, height: 269 },
-  { name: "Generando Capacidades", logo: "/media/clients/generando-capacidades.png", width: 640, height: 360 },
-  { name: "Arga Group", logo: "/media/clients/arga-group.png", width: 268, height: 184 },
-  { name: "Regianz", logo: "/media/clients/regianz.png", width: 376, height: 157 },
-  { name: "Fidamar", logo: "/media/clients/fidamar.png", width: 338, height: 51 },
+  { name: "Fondo Social Michiquillay", logo: "/media/clients/fondo-social-michiquillay.png", width: 233, height: 168 },
+  { name: "Volcan", logo: "/media/clients/volcan.png", width: 344, height: 128 },
+  { name: "Gobierno Regional Cajamarca", logo: "/media/clients/gobierno-regional-cajamarca.png", width: 599, height: 514 },
+  { name: "Cúspide Copper", logo: "/media/clients/cuspide-copper.png", width: 201, height: 170 },
+  { name: "EACE · EA Consulting Engineers", logo: "/media/clients/eace.png", width: 246, height: 108 },
+  { name: "Generando Capacidades", logo: "/media/clients/generando-capacidades.png", width: 195, height: 185 },
+  { name: "Arga Group", logo: "/media/clients/arga-group.png", width: 263, height: 177 },
+  { name: "Regianz", logo: "/media/clients/regianz.png", width: 316, height: 78 },
+  { name: "Fidamar", logo: "/media/clients/fidamar.png", width: 336, height: 48 },
 ];
 
-/* Misión, visión y propósito: textos literales del Brochure 2027 (p. 02–03). */
-export type PillarId = "mision" | "vision" | "proposito";
+/* Misión y visión: textos literales del Brochure 2027 (p. 02–03). */
+export type PillarId = "mision" | "vision";
 
 export const about: {
   intro: string;
@@ -234,21 +234,6 @@ export const about: {
       image: "/media/field/ingeniero-paisaje-andino.jpg",
       alt: "Profesional de Vicuna con chaleco de la empresa frente a la cordillera",
       tag: "Equipo en campo",
-    },
-    {
-      id: "proposito",
-      label: "Propósito",
-      lead: "Nuestro propósito:",
-      text: [
-        { t: "Ejecutar " },
-        { t: "obras seguras y funcionales", hl: true },
-        { t: " con un equipo multidisciplinario, impulsando el " },
-        { t: "desarrollo sostenible", hl: true },
-        { t: " y la confianza de nuestros clientes." },
-      ],
-      image: "/media/field/obra-terminada-nave.jpg",
-      alt: "Nave comercial terminada con mezzanine vidriado",
-      tag: "Obra terminada",
     },
   ],
 };

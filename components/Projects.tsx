@@ -152,6 +152,10 @@ function Carousel({
         onKeyDown={onKey}
         aria-describedby="carrusel-ayuda"
         className="relative h-[clamp(440px,40vw,560px)] touch-pan-y select-none [perspective:1600px] focus-visible:outline-offset-8 pointer-fine:cursor-none"
+        onPointerDownCapture={() => {
+          // Cada gesto nuevo empieza sin arrastre: solo se ignora el clic que cierra un arrastre.
+          drag.current.moved = false;
+        }}
         onPanStart={() => {
           drag.current.start = progress.get();
           drag.current.moved = false;
@@ -246,6 +250,10 @@ function Detail({ project, onClose }: { project: Project; onClose: () => void })
 
   return (
     <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0, transition: { duration: 0.25, ease: "easeOut" } }}
+      transition={{ duration: 0.3 }}
       className="relative mt-14 grid overflow-hidden rounded-[var(--radius-card)] bg-white shadow-[0_40px_80px_-40px_rgb(0_35_48/0.45)] lg:grid-cols-[1.4fr_1fr]"
       role="group"
       aria-label={`Detalle: ${project.title}`}
@@ -263,7 +271,6 @@ function Detail({ project, onClose }: { project: Project; onClose: () => void })
       <motion.div
         initial={{ opacity: 0, x: 24 }}
         animate={{ opacity: 1, x: 0 }}
-        exit={{ opacity: 0 }}
         transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
         className="flex flex-col p-8 sm:p-10 lg:p-12"
       >
@@ -352,11 +359,16 @@ export function Projects() {
         </div>
 
         <LayoutGroup>
-          <AnimatePresence mode="popLayout" initial={false}>
+          <AnimatePresence mode="wait" initial={false}>
             {open ? (
               <Detail key={`detail-${open.id}`} project={open} onClose={() => setOpenId(null)} />
             ) : (
-              <motion.div key={`carousel-${filter}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <motion.div
+                key={`carousel-${filter}`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, transition: { duration: 0.2 } }}
+              >
                 <Carousel
                   items={list}
                   startIndex={Math.min(indexRef.current, list.length - 1)}

@@ -4,17 +4,23 @@ import { DiagonalEdge, ScrollTopo, SectionTitle } from "./ui";
 
 type C = (typeof clients)[number];
 
-// Compensación óptica: marcas de trazo fino o con mucho aire en el archivo.
-const OPTICAL: Record<string, number> = {
-  "Fondo Social Michiquillay": 1.4,
-  "EACE · EA Consulting Engineers": 1.35,
-  "Generando Capacidades": 1.45,
-  "Gobierno Regional Cajamarca": 1.2,
-  Fidamar: 0.95,
-};
+// Todos los logos ocupan la misma superficie visual (los archivos están recortados al contenido):
+// un logo ancho queda más bajo y uno cuadrado más alto, sin que ninguno domine la fila.
+const LOGO_AREA = 5600; // px²
+const MAX_W = 160;
+const MAX_H = 76;
+
+function logoSize(c: C) {
+  const r = c.width / c.height;
+  let w = Math.sqrt(LOGO_AREA * r);
+  let h = w / r;
+  if (w > MAX_W) [w, h] = [MAX_W, MAX_W / r];
+  if (h > MAX_H) [w, h] = [MAX_H * r, MAX_H];
+  return { width: Math.round(w), height: Math.round(h) };
+}
 
 function Tile({ c, hidden }: { c: C; hidden?: boolean }) {
-  const k = OPTICAL[c.name] ?? 1;
+  const size = logoSize(c);
   return (
     <li
       aria-hidden={hidden}
@@ -26,8 +32,8 @@ function Tile({ c, hidden }: { c: C; hidden?: boolean }) {
         width={c.width}
         height={c.height}
         sizes="200px"
-        style={{ height: `${Math.round(60 * k)}px` }}
-        className="w-auto max-w-[180px] object-contain [filter:grayscale(1)_brightness(0.55)_contrast(1.6)] transition-[filter] duration-500 group-hover:[filter:none]"
+        style={size}
+        className="object-contain [filter:grayscale(1)_brightness(0.55)_contrast(1.6)] transition-[filter] duration-500 group-hover:[filter:none]"
       />
     </li>
   );

@@ -190,8 +190,8 @@ function Andes() {
 /* La pieza se superpone a la segunda línea del titular: el texto queda detrás, como en una portada */
 const PIECE_FIT: Record<Rubro, { wrap: string; img: string }> = {
   // Móvil: la pieza ocupa el hueco entre titular y botones, rozando la última línea
-  arquitectura: { wrap: "lg:items-end lg:pb-[13svh]", img: "w-[100vw] max-w-none h-auto lg:w-[min(58vw,92svh,1000px)]" },
-  ingenieria: { wrap: "lg:items-start lg:pt-[7svh]", img: "w-[84vw] h-auto lg:w-[min(88vw,640px)]" },
+  arquitectura: { wrap: "lg:items-end lg:pb-[11svh]", img: "w-[100vw] max-w-none h-auto lg:w-[min(53vw,84svh,920px)]" },
+  ingenieria: { wrap: "lg:items-start lg:pt-[20svh]", img: "w-[84vw] h-auto lg:w-[min(88vw,600px)]" },
   mineria: { wrap: "lg:items-end", img: "w-[94vw] h-auto lg:w-[min(64vw,940px)] lg:translate-y-[11%]" },
 };
 
@@ -367,10 +367,10 @@ export function Hero() {
           className="mb-5 flex items-center gap-3 text-[11px] font-bold tracking-[0.32em] text-pizarra uppercase"
         >
           <span aria-hidden className="h-px w-8 bg-pizarra/50" />
-          {site.descriptor}
+          Ingenieros &amp; Arquitectos
           <span aria-hidden className="h-px w-8 bg-pizarra/50" />
         </motion.p>
-        <h1 id="hero-title" className="display text-[clamp(46px,8.4vw,152px)] leading-[0.86] tracking-[-0.005em] text-petroleo">
+        <h1 id="hero-title" className="display text-[clamp(46px,8.4vw,152px)] leading-[1.03] tracking-[-0.005em] text-petroleo">
           <RevealLine ready={ready} delay={0.05}>
             Construyendo sueños,
           </RevealLine>

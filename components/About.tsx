@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, HeartHandshake, Target } from "lucide-react";
+import { Eye, Target } from "lucide-react";
 import {
   animate,
   motion,
@@ -10,14 +10,13 @@ import {
   useTransform,
 } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { about, clients, site, specialties, type PillarId } from "@/content/site";
-import { projects } from "@/content/projects";
+import { about, type PillarId } from "@/content/site";
 import { cn, HEX_CLIP } from "@/lib/utils";
 import { ScrollTopo, SectionTitle, TopoLines } from "./ui";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const CYCLE_MS = 6000;
-const ICONS: Record<PillarId, typeof Target> = { mision: Target, vision: Eye, proposito: HeartHandshake };
+const ICONS: Record<PillarId, typeof Target> = { mision: Target, vision: Eye };
 
 /* ------------------------------------------------------------------ */
 /* Inclinación 3D compartida: la tarjeta sigue al cursor con resorte    */
@@ -156,7 +155,7 @@ function PillarCard({
       glareColor={dark ? "rgb(255 255 255 / 0.12)" : "rgb(120 176 200 / 0.18)"}
       onMouseEnter={onActivate}
       className={cn(
-        "flex flex-col p-8 lg:min-h-[460px] transition-shadow duration-500 sm:p-10",
+        "flex flex-col p-8 md:min-h-[360px] transition-shadow duration-500 sm:p-10",
         dark
           ? "on-dark bg-petroleo text-white"
           : "bg-white text-petroleo shadow-[inset_0_0_0_1px_var(--color-linea),0_30px_60px_-40px_rgb(0_54_71/0.35)]",
@@ -191,7 +190,7 @@ function PillarCard({
           {pillar.label}
         </h3>
 
-        <p className="mt-5 text-[clamp(17px,1.35vw,20px)] leading-[1.45] font-semibold">
+        <p className="mt-5 max-w-[40ch] text-[clamp(18px,1.6vw,22px)] leading-[1.45] font-semibold">
           {words.map(({ w, hl, key }, i) =>
             /^\s+$/.test(w) ? (
               <span key={key}>{w}</span>
@@ -244,10 +243,9 @@ export function About() {
   }, [active, auto, paused, inView]);
 
   const stats = [
-    { n: specialties.length, label: "Especialidades" },
-    { n: projects.length, label: "Obras destacadas", suffix: "+" },
-    { n: clients.length, label: "Clientes aliados" },
-    { n: site.offices.length, label: site.offices.map((o) => o.city).join(" · "), suffix: " Sedes" },
+    { n: 3, label: "Rubros" },
+    { n: 50, label: "Obras destacadas", suffix: "+" },
+    { n: 12, label: "Clientes aliados", suffix: "+" },
   ];
 
   return (
@@ -275,7 +273,7 @@ export function About() {
         </div>
 
         <div
-          className="mt-14 grid gap-6 lg:grid-cols-3"
+          className="mt-14 grid gap-6 md:grid-cols-2"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
@@ -295,7 +293,7 @@ export function About() {
           ))}
         </div>
 
-        <dl className="mt-20 grid grid-cols-2 gap-y-12 lg:grid-cols-4">
+        <dl className="mt-20 grid grid-cols-3 gap-x-4 gap-y-12">
           {stats.map((s, i) => (
             <motion.div
               key={s.label}
